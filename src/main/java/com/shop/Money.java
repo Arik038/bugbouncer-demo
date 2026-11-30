@@ -18,4 +18,12 @@ public final class Money {
     public String getCurrency() {
         return currency;
     }
+
+    public Money plus(Money other) {
+        Objects.requireNonNull(other, "other");
+        if (!currency.equals(other.currency)) {
+            throw new IllegalArgumentException("currency mismatch: " + currency + " vs " + other.currency);
+        }
+        return new Money(Math.addExact(cents, other.cents), currency);
+    }
 }
